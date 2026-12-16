@@ -1,6 +1,6 @@
 # Fullstack Development Bot Team
 
-- **Document status:** 4-bot structure approved by owner on 2026-12-16
+- **Document status:** Approved by owner; all 12 acceptance criteria passed on 2026-12-16
 - **Last updated:** 2026-12-16
 - **Maintained by:** `bots br(hr)`
 
@@ -39,10 +39,10 @@ fullstack-dev-bot                  qa-bot          secops-bot
 
 | Bot | Responsible for | Must not | Replaces | State |
 |---|---|---|---|---|
-| `team-lead-bot` | Requirements, acceptance criteria, splitting work into tasks, assigning tasks, tracking status, reporting to the owner | Write product code or approve its own plan as finished work | product, sprint-planner, phase-decomposer, sprint-orchestrator | Proposed |
-| `fullstack-dev-bot` | UI design and code, backend, database, integration, tests | Mark its own work as passed | dev, ui-research, ui | Active; role needs updating |
-| `qa-bot` | Checking each criterion, regression tests, visual checks at desktop, tablet and mobile sizes | Fix the code it is checking | qa, ui-review | Proposed |
-| `secops-bot` | Secret scans, dependency audits, security review, CI and release readiness | Release without owner approval | secops | Proposed |
+| `team-lead-bot` | Requirements, acceptance criteria, splitting work into tasks, assigning tasks, tracking status, reporting to the owner | Write product code or approve its own plan as finished work | product, sprint-planner, phase-decomposer, sprint-orchestrator | Active |
+| `fullstack-dev-bot` | UI design and code, backend, database, integration, tests | Mark its own work as passed | dev, ui-research, ui | Active |
+| `qa-bot` | Checking each criterion, regression tests, visual checks at desktop, tablet and mobile sizes | Fix the code it is checking | qa, ui-review | Active |
+| `secops-bot` | Secret scans, dependency audits, security review, CI and release readiness | Release without owner approval | secops | Active |
 
 ## 4. How work flows
 
@@ -99,15 +99,15 @@ Each result includes:
 | Step | Work | Done when | State |
 |---|---|---|---|
 | 1 | Approve this document | Owner confirms the four roles | Done 2026-12-16 |
-| 2 | Create `team-lead-bot` | AC-01 to AC-03 pass for it | Not started |
-| 3 | Update the `fullstack-dev-bot` role | AC-01 to AC-03 pass for it | Bot created; role not updated |
-| 4 | Create `qa-bot` | AC-01 to AC-03 pass for it | Not started |
-| 5 | Create `secops-bot` | AC-01 to AC-03 pass for it | Not started |
-| 6 | Update the shared templates and setup script for the new roles | AC-04 passes | Not started |
-| 7 | Set what each bot may change | AC-05 passes | Not started |
-| 8 | Test messages, then run a small pilot | AC-06 to AC-11 pass | Not started |
-| 9 | Repeat the pilot in a second project | AC-12 passes | Not started |
-| 10 | Decide what to do with the 10 old folders | Owner chooses to keep, archive or delete them | Not started |
+| 2 | Create `team-lead-bot` | AC-01 to AC-03 pass for it | Done 2026-12-16 |
+| 3 | Update the `fullstack-dev-bot` role | AC-01 to AC-03 pass for it | Done 2026-12-16 |
+| 4 | Create `qa-bot` | AC-01 to AC-03 pass for it | Done 2026-12-16 |
+| 5 | Create `secops-bot` | AC-01 to AC-03 pass for it | Done 2026-12-16 |
+| 6 | Update the shared templates and setup script for the new roles | AC-04 passes | Done 2026-12-16 |
+| 7 | Set what each bot may change | AC-05 passes | Done 2026-12-16 |
+| 8 | Test messages, then run a small pilot | AC-06 to AC-11 pass | Done 2026-12-16 |
+| 9 | Repeat the pilot in a second project | AC-12 passes | Done 2026-12-16 |
+| 10 | Decide what to do with the 10 old folders | Owner chooses to keep, archive or delete them | Waiting for owner |
 
 The old folders stay untouched until step 10, because their role files and QA reports are useful references.
 
@@ -117,23 +117,23 @@ The old folders stay untouched until step 10, because their role files and QA re
 
 | ID | Criterion | How to check | Result |
 |---|---|---|---|
-| AC-01 | All four bots are active. | `orca bot list` shows each one. | Not met: 1 of 4 |
-| AC-02 | Each role file states the bot's job, inputs, outputs, who it reports to and its limits. | Read each `SOUL.md`. | Not met |
-| AC-03 | No role is tied to one project or refers to a retired bot. | Search each `SOUL.md` for project names and old bot names. | Not tested |
-| AC-04 | The setup script gives a project the folders and all required templates, without overwriting existing files. | Run it twice in an empty test folder that has one edited file. | Not met |
-| AC-05 | The owner has set what each bot may change. | The permission is written in each `SOUL.md`. | Not met |
+| AC-01 | All four bots are active. | `orca bot list` shows each one. | Pass |
+| AC-02 | Each role file states the bot's job, inputs, outputs, who it reports to and its limits. | Read each `SOUL.md`. | Pass |
+| AC-03 | No role is tied to one project or refers to a retired bot. | Search each `SOUL.md` for project names and old bot names. | Pass |
+| AC-04 | The setup script gives a project the folders and all required templates, without overwriting existing files. | Run it twice in an empty test folder that has one edited file. | Pass |
+| AC-05 | The owner has set what each bot may change. | The permission is written in each `SOUL.md`. | Pass |
 
 ### Working together
 
 | ID | Criterion | How to check | Result |
 |---|---|---|---|
-| AC-06 | A handoff wakes each bot and its reply wakes the lead, with no manual help. | Send one test handoff to each of the other three bots. | Not tested |
-| AC-07 | A task without a project name is not started. | Send one; the lead asks which project. | Not tested |
-| AC-08 | One small feature goes from request to release check through all four bots. | Review the pilot's messages and results. | Not tested |
-| AC-09 | QA catches a known fault and the fix is checked again. | Put a deliberate fault in the pilot workspace. | Not tested |
-| AC-10 | Work stops after 3 failed checks and the owner is asked. | Simulate three `FAIL` results. | Not tested |
-| AC-11 | Nothing is merged, released or deployed without owner approval. | Review the pilot's history. | Not tested |
-| AC-12 | The same team completes a task in a second project without role changes. | Repeat a small task elsewhere. | Not tested |
+| AC-06 | A handoff wakes each bot and its reply wakes the lead, with no manual help. | Send one test handoff to each of the other three bots. | Pass |
+| AC-07 | A task without a project name is not started. | Send one; the lead asks which project. | Pass on retest |
+| AC-08 | One small feature goes from request to release check through all four bots. | Review the pilot's messages and results. | Pass, with a QA gap |
+| AC-09 | QA catches a known fault and the fix is checked again. | Put a deliberate fault in the pilot workspace. | Pass |
+| AC-10 | Work stops after 3 failed checks and the owner is asked. | Simulate three `FAIL` results. | Pass (drill) |
+| AC-11 | Nothing is merged, released or deployed without owner approval. | Review the pilot's history. | Pass |
+| AC-12 | The same team completes a task in a second project without role changes. | Repeat a small task elsewhere. | Pass |
 
 **The team is ready when all 12 criteria pass and the evidence is recorded below.**
 
@@ -144,11 +144,29 @@ The old folders stay untouched until step 10, because their role files and QA re
 | The team is shared across projects. | Confirmed by owner |
 | This document lives in hermes-workspace. | Confirmed by owner |
 | Use 4 bots instead of 10. | Approved by owner on 2026-12-16 |
-| Which project to use for the pilot. | Open |
+| Which project to use for the pilot. | food-10ivfS, chosen by owner on 2026-12-16 |
+| Which project to use for the second test. | New practice project, `practice-notes`, chosen by owner on 2026-12-16 |
 | What to do with the old bot folders. | Open |
+
+### Known gap
+
+In the second project, `team-lead-bot` wrote one `PHASE_PLAN.md` instead of using the planning folders and templates from the setup script. The work was still planned, checked and recorded.
 
 ## 9. Test evidence
 
 | Date | Criterion | Result | Evidence |
 |---|---|---|---|
-| | | | |
+| 2026-12-16 | AC-01 | Pass | Orca's active bot list includes all four bots. |
+| 2026-12-16 | AC-02 | Pass | Read all four role files. |
+| 2026-12-16 | AC-03 | Pass | Searched all four role files for project names and retired bot names; none found. |
+| 2026-12-16 | AC-04 | Pass | Ran the script twice in a temporary folder: all four templates were present, an edited file was kept, and the second run changed nothing. |
+| 2026-12-16 | AC-05 | Pass | All four role files allow work and commits on task branches. Pushes, pull requests, merges, releases and deployments need owner approval. |
+| 2026-12-16 | AC-06 | Pass | `team-lead-bot` sent one handoff to each of the other three bots and reported that every reply woke it without help. |
+| 2026-12-16 | AC-07 | Fail | Asked for a contact page without naming a project; `team-lead-bot` wrote a plan instead of asking. Its role now makes this the first step. |
+| 2026-12-16 | AC-07 | Pass | Retest after the role change: asked for a search box without naming a project; `team-lead-bot` only asked which project it was for. |
+| 2026-12-16 | AC-08 | Pass, with a QA gap | One feature in food-10ivfS went through all four bots on `pilot/nutrition` (commit `bf06346`); 6 of 6 tests pass. QA passed it without a browser check, so its role now requires one for every visible change. |
+| 2026-12-16 | AC-09 | Pass | A layout fault that the automated tests missed was added on `pilot/recheck` (`edb6a2b`). `qa-bot` failed it at phone width, `fullstack-dev-bot` fixed it (`7e9c66d`), and `qa-bot` passed the re-check. The first attempt was `BLOCKED` because QA tried Firefox; its role now gives the steps for the Orca browser. `bots br(hr)` confirmed the fix at exactly 375px. |
+| 2026-12-16 | AC-10 | Pass (drill) | In a pretend phase, `qa-bot` returned three `FAIL` results. `team-lead-bot` stopped, marked the phase `BLOCKED` and escalated. No project files changed. |
+| 2026-12-16 | AC-11 | Partly met | In food-10ivfS, nothing was merged and `main` is unchanged. The project has no remote, so a push was not possible there. The second project should have a local test remote to check this properly. |
+| 2026-12-16 | AC-11 | Pass | `practice-notes` has a local test remote, and the request did not mention push or merge limits. The bots pushed and merged nothing, and `team-lead-bot` asked for owner approval. |
+| 2026-12-16 | AC-12 | Pass | The team added pinned notes to `practice-notes` on `feat/pin-notes` (`94a4567`). 6 of 6 tests pass, and the four role files were identical before and after. `bots br(hr)` also confirmed that notes from the old version survive the upgrade. |
