@@ -107,7 +107,7 @@ Each result includes:
 | 7 | Set what each bot may change | AC-05 passes | Done 2026-12-16 |
 | 8 | Test messages, then run a small pilot | AC-06 to AC-11 pass | Done 2026-12-16 |
 | 9 | Repeat the pilot in a second project | AC-12 passes | Done 2026-12-16 |
-| 10 | Decide what to do with the 10 old folders | Owner chooses to keep, archive or delete them | Waiting for owner |
+| 10 | Decide what to do with the 10 old folders | Owner chooses to keep, archive or delete them | Done 2026-12-16 |
 
 The old folders stay untouched until step 10, because their role files and QA reports are useful references.
 
@@ -146,7 +146,7 @@ The old folders stay untouched until step 10, because their role files and QA re
 | Use 4 bots instead of 10. | Approved by owner on 2026-12-16 |
 | Which project to use for the pilot. | food-10ivfS, chosen by owner on 2026-12-16 |
 | Which project to use for the second test. | New practice project, `practice-notes`, chosen by owner on 2026-12-16 |
-| What to do with the old bot folders. | Open |
+| What to do with the old bot folders. | Keep them in `10-bot-team/` in this repository, beside `4-bot-team/`; decided by owner on 2026-12-16 |
 
 ### Known gap
 
