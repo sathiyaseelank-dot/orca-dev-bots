@@ -2,3 +2,9 @@
 *.tmp
 *.log
 .DS_Store
+
+# Local design files (this repository is public)
+/login.pen
+/signin.pen
+/pencil-shadcn.pen
+/signin.png
