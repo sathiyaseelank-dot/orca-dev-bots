@@ -1,12 +1,12 @@
 # Fullstack Development Bot Team
 
-- **Document status:** Approved by owner; all 12 acceptance criteria passed on 2026-12-16
-- **Last updated:** 2026-12-16
+- **Document status:** Shared five-bot team; the four-bot baseline below was approved by the owner on 2026-12-16
+- **Last updated:** 2026-12-17
 - **Maintained by:** `bots br(hr)`
 
 ## 1. Purpose
 
-Set up one small team of Orca bots that can plan, build, test and release fullstack work for any project. The team is shared: no bot belongs to a single project.
+Set up one small team of Orca bots that can plan, build, test and release fullstack work for any project. The team is shared: no bot belongs to a single project. The current team has five bots: a lead, UI/UX designer, developer, QA bot and SecOps bot.
 
 **Not covered:** features of any particular product, and the `orca setup helper` bot, which works on safar-travel separately.
 
@@ -21,7 +21,7 @@ An earlier 10-bot team was built in November 2026. A review on 2026-12-16 read i
 | Bots report results as `status` messages, which do not wake the receiving bot. | Send work as a `handoff` and return results with `reply`. |
 | Post-sprint lessons are also sent as `status`, and the developer and UI bots' memories are empty. | Send lessons as a `handoff` and check they were saved. |
 | The project setup script does not copy the planning templates. | Update it to copy them. |
-| Ten roles mean many handoffs for small tasks. | Combine them into four roles. |
+| Ten roles mean many handoffs for small tasks. | The approved 2026-12-16 baseline combined them into four roles; the current shared team adds a focused UI/UX role. |
 
 ## 3. Team structure
 
@@ -31,30 +31,40 @@ An earlier 10-bot team was built in November 2026. A review on 2026-12-16 read i
                     v
               team-lead-bot  <---- results come back here after each step
                     |
-      1. build      |      2. check          3. release check
-   +----------------+----------------+------------------+
-   v                                 v                  v
-fullstack-dev-bot                  qa-bot          secops-bot
+       UI work ----+---- non-UI work
+          v                 v
+    ui-ux-bot          fullstack-dev-bot
+          |                 |
+          +------ via lead-+
+                    |
+                 qa-bot  ---> secops-bot
 ```
 
 | Bot | Responsible for | Must not | Replaces | State |
 |---|---|---|---|---|
 | `team-lead-bot` | Requirements, acceptance criteria, splitting work into tasks, assigning tasks, tracking status, reporting to the owner | Write product code or approve its own plan as finished work | product, sprint-planner, phase-decomposer, sprint-orchestrator | Active |
-| `fullstack-dev-bot` | UI design and code, backend, database, integration, tests | Mark its own work as passed | dev, ui-research, ui | Active |
-| `qa-bot` | Checking each criterion, regression tests, visual checks at desktop, tablet and mobile sizes | Fix the code it is checking | qa, ui-review | Active |
+| `ui-ux-bot` | UI/UX guidance and visual review of UI work; keeping design assets private | Edit Pencil files without owner approval; implement product code; disclose private assets | ui-research, ui | Active |
+| `fullstack-dev-bot` | UI implementation from approved guidance, backend, database, integration and tests | Mark its own work as passed; make design decisions for UI work without guidance | dev | Active |
+| `qa-bot` | Independent checking of each criterion, regression tests and visual checks at desktop, tablet and mobile sizes in Orca | Fix the code it is checking | qa, ui-review | Active |
 | `secops-bot` | Secret scans, dependency audits, security review, CI and release readiness | Release without owner approval | secops | Active |
 
 ## 4. How work flows
 
 1. **Request.** The owner gives `team-lead-bot` a task and names the project. If the project is missing, the lead asks.
 2. **Plan.** The lead writes the scope, what is out of scope, acceptance criteria and the commands that prove them. Large work is split into small tasks with one goal each.
-3. **Build.** `fullstack-dev-bot` does one task in a separate workspace and returns the changed files and test output.
-4. **Check.** `qa-bot` returns `PASS`, `FAIL` or `BLOCKED`, with evidence for each criterion.
-5. **Fix.** On `FAIL`, the lead sends the findings back to the developer. After 3 failed checks, work stops and the lead asks the owner.
-6. **Release check.** When all tasks pass, `secops-bot` reports whether the work is ready.
-7. **Approval.** The owner decides whether to merge or release.
+3. **Design (UI only).** For visible UI work, the lead sends the scope to `ui-ux-bot` for guidance. The designer keeps assets private and gets owner approval before making any Pencil edits. Non-UI work skips this step.
+4. **Build.** The lead sends the task and, when applicable, the designer's guidance to `fullstack-dev-bot`, which works in a separate workspace and returns the changed files and test output.
+5. **Visual review (UI only).** The lead sends the implementation back to `ui-ux-bot` for visual review in Orca at 1440px, 768px and 375px. Findings go through the lead to the developer for fixes; non-UI work skips design review.
+6. **Independent QA.** After the lead receives the developer's result, `qa-bot` independently returns `PASS`, `FAIL` or `BLOCKED`, with evidence for each criterion.
+7. **Fix.** On `FAIL`, the lead sends the findings back to the developer. After 3 failed checks, work stops and the lead asks the owner.
+8. **Release check.** When QA passes, `secops-bot` independently reports whether the work is ready.
+9. **Approval.** The owner decides whether to merge or release.
 
 Small fixes skip the detailed plan but still need acceptance criteria and a QA check.
+
+### Exact viewport evidence rule
+
+For every visible change, both `ui-ux-bot` and `qa-bot` must provide a screenshot, `window.innerWidth` and `document.documentElement.scrollWidth` at each required width in Orca's embedded browser: 1440, 768 and 375 CSS pixels unless the task specifies other widths. A requested browser size or screenshot label is not measurement evidence. Reject any `window.innerWidth` that differs from the target; at a matching width, `scrollWidth > innerWidth` is horizontal overflow. Missing or incorrect measurements keep the stage open; the reviewer must adjust the viewport or zoom and capture fresh evidence on the same revision. If exact measurement is impossible, report `BLOCKED`.
 
 ### Task statuses
 
@@ -94,11 +104,13 @@ Each result includes:
 - New bots start read-only. The owner decides what each one may change.
 - Merges, releases and deployments need owner approval.
 
-## 6. Implementation plan
+## 6. Historical four-bot implementation plan
+
+This is the implementation plan for the approved four-bot baseline and is retained for its record.
 
 | Step | Work | Done when | State |
 |---|---|---|---|
-| 1 | Approve this document | Owner confirms the four roles | Done 2026-12-16 |
+| 1 | Approve this document | Owner confirms the four-role baseline | Done 2026-12-16 |
 | 2 | Create `team-lead-bot` | AC-01 to AC-03 pass for it | Done 2026-12-16 |
 | 3 | Update the `fullstack-dev-bot` role | AC-01 to AC-03 pass for it | Done 2026-12-16 |
 | 4 | Create `qa-bot` | AC-01 to AC-03 pass for it | Done 2026-12-16 |
@@ -111,7 +123,9 @@ Each result includes:
 
 The old folders stay untouched until step 10, because their role files and QA reports are useful references.
 
-## 7. Acceptance criteria
+## 7. Historical four-bot acceptance criteria
+
+These acceptance criteria and results belong to the approved four-bot baseline. The current five-bot operating model does not add testing claims here.
 
 ### Setup
 
@@ -143,16 +157,25 @@ The old folders stay untouched until step 10, because their role files and QA re
 |---|---|
 | The team is shared across projects. | Confirmed by owner |
 | This document lives in hermes-workspace. | Confirmed by owner |
-| Use 4 bots instead of 10. | Approved by owner on 2026-12-16 |
+| Use 4 bots instead of 10. | Approved by owner on 2026-12-16; retained as the historical baseline |
 | Which project to use for the pilot. | food-10ivfS, chosen by owner on 2026-12-16 |
 | Which project to use for the second test. | New practice project, `practice-notes`, chosen by owner on 2026-12-16 |
 | What to do with the old bot folders. | Keep them in `10-bot-team/` in this repository, beside `4-bot-team/`; decided by owner on 2026-12-16 |
+
+| Current operating model. | Shared five-bot team: `team-lead-bot`, `ui-ux-bot`, `fullstack-dev-bot`, `qa-bot` and `secops-bot` |
+| Pencil edits and design assets. | `ui-ux-bot` needs owner approval for Pencil edits and keeps assets private |
 
 ### Known gap
 
 In the second project, `team-lead-bot` wrote one `PHASE_PLAN.md` instead of using the planning folders and templates from the setup script. The work was still planned, checked and recorded.
 
-## 9. Test evidence
+### Practice-notes measurement note
+
+The `practice-notes` trial passed after corrected viewport measurements and a Tab recheck; 10 tests passed. The exact-measurement rule above was added afterward, so that rule was not live-retested during the trial. This is recorded as historical evidence, not a claim that the new rule has completed a separate live pilot.
+
+## 9. Historical four-bot test evidence
+
+The following records are preserved from the approved four-bot baseline. They are historical evidence, not new claims about the five-bot operating model.
 
 | Date | Criterion | Result | Evidence |
 |---|---|---|---|
